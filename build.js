@@ -840,6 +840,47 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>`;
 
+// Astro版が読むデータ。本文のHTMLはこのスクリプトで安全に組み立て済みのもの
+function exportForAstro(articles, tools, redirects) {
+  const known = TOOL_CATEGORIES.map(c => c.name);
+  const extras = [...new Set(tools.map(t => t.cat).filter(c => c && !known.includes(c)))];
+  const toolGroups = [...TOOL_CATEGORIES, ...extras.map(name => ({ name, en: '' }))]
+    .map(c => ({ name: c.name, en: c.en.replace(/&amp;/g, '&'), ids: tools.filter(t => t.cat === c.name).map(t => t.id) }))
+    .filter(c => c.ids.length);
+  const uncategorized = tools.filter(t => !t.cat).map(t => t.id);
+  if (uncategorized.length) toolGroups.push({ name: 'そのほか', en: '', ids: uncategorized });
+
+  const data = {
+    posts: articles.map(a => ({
+      id: a.post.id,
+      slug: postSlug(a.post),
+      title: a.post.title,
+      cat: a.post.cat,
+      date: a.post.date,
+      pickup: a.post.pickup,
+      desc: a.desc,
+      image: a.image ? asset(a.image) : a.ytThumb,
+      searchText: a.searchText,
+      ...a.parts,
+    })),
+    tools: tools.map(t => ({
+      id: t.id,
+      name: t.name,
+      size: t.size || '',
+      img: t.img ? asset(t.img) : '',
+      noteHtml: t.note ? textToHtml(t.note, `${t.id}-note-`).html : '',
+      shops: [['Amazon', t.amazon], ['楽天', t.rakuten], ['Yahoo!', t.yahoo]]
+        .filter(([, url]) => url)
+        .map(([label, url]) => ({ label, url, sponsored: isAffiliate(url) })),
+    })),
+    toolGroups,
+    redirects,
+  };
+  fs.mkdirSync(path.join('astro', 'src', 'data'), { recursive: true });
+  fs.writeFileSync(path.join('astro', 'src', 'data', 'site.json'), JSON.stringify(data, null, 1));
+  console.log(`Astro版のデータを書き出しました: 記事${data.posts.length}件 / 愛用品${data.tools.length}件`);
+}
+
 // 公開をやめた記事のページが残らないよう、いま公開中のもの以外を消す
 function cleanPostPages(keep) {
   if (!fs.existsSync('posts')) return;
@@ -1105,7 +1146,7 @@ async function main() {
       } else {
         const cleaned = line.replace(/｜/g, '|').replace(/\\\|/g, '|');
         const parts = cleaned.split('|').map(s => s.trim());
-        menuItems.push({ name: parts[0] || '', desc: parts[1] || '', url: parts[2] || '' });
+        menuItems.push({ name: parts[0] || '', desc: parts[1] || '', url: safeUrl(parts[2] || '', '献立のリンク') });
       }
     }
     const menuHtml = menuItems.map(({ name, desc, url }) => {
@@ -1124,9 +1165,12 @@ async function main() {
       <div class="tools-note"><a href="/tools">愛用しているものは、愛用品のページにまとめています →</a></div>`
       : '';
 
+    // ページ本文が書かれていればそちらを優先する
+    const bodyParts = p.body?.html ? p.body : (p.point ? textToHtml(p.point, '') : { html: '', toc: '' });
+    const memoHtml = p.memo ? textToHtml(p.memo, 'memo-').html : '';
+
     const bodySection = (p.body?.html || p.point) ? (() => {
-      // ページ本文が書かれていればそちらを優先する
-      const { html, toc } = p.body?.html ? p.body : textToHtml(p.point, '');
+      const { html, toc } = bodyParts;
       const tocHtml = toc ? `<div class="toc-box"><div class="toc-title">目次</div><ul class="toc-list">${toc}</ul></div>` : '';
       return `<div class="dl-section-label">${safeHtml(p.lead || LEAD_LABEL)}</div>${tocHtml}<div class="body-text">${html}</div>`;
     })() : '';
@@ -1136,7 +1180,7 @@ async function main() {
       : '';
 
     const memoSection = p.memo
-      ? `<div class="dl-section-label">最後に</div><div class="memo">${textToHtml(p.memo, 'memo-').html}</div>`
+      ? `<div class="dl-section-label">最後に</div><div class="memo">${memoHtml}</div>`
       : '';
 
     // 広告の表示はサイトの説明に置いて全ページで出しているので、記事ごとには出さない
@@ -1159,6 +1203,14 @@ async function main() {
       image: firstImage,
       ytThumb: yt ? `https://img.youtube.com/vi/${yt.id}/${yt.vertical ? 'maxresdefault' : 'mqdefault'}.jpg` : '',
       searchText: excerpt(`${p.title} ${bodySection} ${menuSection} ${memoSection}`, 100000).toLowerCase(),
+      parts: {
+        youtube: yt,
+        lead: p.lead || LEAD_LABEL,
+        bodyHtml: bodyParts.html,
+        tocHtml: bodyParts.toc,
+        menu: menuItems.map(m => ({ ...m, sponsored: Boolean(m.url) && isAffiliate(m.url) })),
+        memoHtml,
+      },
     };
   }
 
@@ -1331,6 +1383,11 @@ ${siteHeader('')}
 </body>
 </html>`;
   fs.writeFileSync('404.html', notFound);
+
+  // ---- Astro版のためのデータ ----
+  // Notionの読み取りと本文の組み立てはこのスクリプトで済ませ、ページの形は Astro で作る。
+  // Notionの鍵を Cloudflare に渡さずに済むよう、データはこのファイルとして持たせる
+  exportForAstro(articles, tools, redirects);
 
   // ---- tools.html ----
 
