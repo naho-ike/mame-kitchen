@@ -204,7 +204,8 @@ function renderGrid() {
   const isFiltering = currentCat !== 'all' || currentQuery !== '';
   document.getElementById('featured-sections').style.display = isFiltering ? 'none' : '';
   let found = 0;
-  const terms = currentQuery.toLowerCase().split(/[s　]+/).filter(Boolean);
+  // build.js の中では文字列として書くので、\s と書かないとページの中で s にならない
+  const terms = currentQuery.toLowerCase().split(/[\s\u3000]+/).filter(Boolean);
   cards.forEach(card => {
     const cat = card.querySelector('.card-cat').textContent;
     const hay = searchText[card.dataset.id] || card.querySelector('.card-title').textContent.toLowerCase();
