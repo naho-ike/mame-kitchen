@@ -1,0 +1,74 @@
+---
+// 全ページ共通の枠。リンクプレビュー（OGP）・検索結果の説明・アクセス解析をここでまとめる
+import '../styles/site.css';
+import { SITE_URL, SITE_NAME, DEFAULT_DESC, GA_ID } from '../site';
+
+interface Props {
+  title: string;
+  path: string;
+  desc?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { title, path, desc = DEFAULT_DESC, image = '', type = 'website', noindex = false } = Astro.props;
+const url = `${SITE_URL}${path}`;
+const ogImage = !image ? '' : /^https?:\/\//.test(image) ? image : `${SITE_URL}${image}`;
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>{title}</title>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="description" content={desc}>
+  <link rel="canonical" href={url}>
+  <link rel="sitemap" href="/sitemap.xml">
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={url}>
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
+  <style is:inline>* { -webkit-text-size-adjust: 100%; }</style>
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+  <script is:inline define:vars={{ GA_ID }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  </script>
+</head>
+<body>
+  <div class="site">
+    <slot />
+  </div>
+
+  <script is:inline>
+    // 商品リンクのクリックを「どの記事の・どの商品の・どこから」でアクセス解析に送る
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+      if (!a || typeof gtag !== 'function') return;
+      var place = a.closest('.tool-embed') ? 'article_card'
+        : a.closest('.tool-card') ? 'tools_page'
+        : a.closest('.menu-list') ? 'menu'
+        : a.closest('.body-text') ? 'article_text'
+        : 'other';
+      var host = '';
+      try { host = new URL(a.href).hostname; } catch (err) {}
+      gtag('event', 'affiliate_click', {
+        shop: a.dataset.shop || host,
+        tool: a.dataset.tool || (a.textContent || '').trim().slice(0, 60),
+        place: place,
+        page_path: location.pathname,
+        transport_type: 'beacon'
+      });
+    }, true);
+  </script>
+</body>
+</html>

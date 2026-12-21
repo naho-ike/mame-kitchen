@@ -1,0 +1,22 @@
+---
+// 記事一覧のカード。押すとその記事のページへ移る
+import type { Post } from '../data/types';
+import { postPath } from '../data';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const yt = post.youtube;
+// ショートのサムネイルは縦長。maxresdefault を先に試し、無ければ mqdefault に戻す
+const thumb = yt ? `https://img.youtube.com/vi/${yt.id}/${yt.vertical ? 'maxresdefault' : 'mqdefault'}.jpg` : '';
+const fallback = yt?.vertical ? `this.onerror=null;this.src='https://img.youtube.com/vi/${yt.id}/mqdefault.jpg'` : undefined;
+---
+<a class="card" href={postPath(post)} data-id={post.id} data-cat={post.cat}>
+  <div class="card-img">
+    {thumb
+      ? <img src={thumb} alt={post.title} loading="lazy" onerror={fallback}>
+      : <div class="no-img">サムネイルなし</div>}
+  </div>
+  <div class="card-cat">{post.cat}</div>
+  <div class="card-title">{post.title}</div>
+  <div class="card-date">{post.date}</div>
+</a>

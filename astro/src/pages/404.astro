@@ -1,0 +1,14 @@
+---
+// 存在しないURLで開かれたときのページ。検索結果には出さない
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE_NAME } from '../site';
+---
+<Base title={`ページが見つかりません｜${SITE_NAME}`} path="/404" noindex>
+  <SiteHeader />
+  <div class="not-found">
+    <h1 class="detail-title">お探しのページが見つかりませんでした</h1>
+    <p>記事のURLが変わったか、公開を終えた記事かもしれません。</p>
+    <p><a href="/">記事の一覧から探す →</a></p>
+  </div>
+</Base>

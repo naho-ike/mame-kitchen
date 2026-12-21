@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import { posts, tools, postPath } from '../../../data';
+import type { Post } from '../../../data/types';
+import { SITE_NAME } from '../../../site';
+
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const yt = post.youtube;
+const linkRel = (sponsored: boolean) => (sponsored ? 'nofollow sponsored noopener' : 'noopener');
+---
+<Base title={`${post.title}｜${SITE_NAME}`} path={postPath(post)} desc={post.desc} image={post.image} type="article">
+  <SiteHeader active={post.cat} />
+  <a class="back-btn" href="/">← 一覧に戻る</a>
+
+  <article class="detail-inner" data-id={post.id}>
+    <div class="detail-cat">{post.cat}</div>
+    <h1 class="detail-title">{post.title}</h1>
+    <div class="detail-date">{post.date}</div>
+
+    {yt && (
+      <div class:list={['yt-wrap', { 'yt-short': yt.vertical }]}>
+        <iframe src={`https://www.youtube.com/embed/${yt.id}`} title={post.title} allowfullscreen loading="lazy"></iframe>
+      </div>
+    )}
+
+    {post.bodyHtml && (
+      <>
+        <div class="dl-section-label">{post.lead}</div>
+        {post.tocHtml && (
+          <div class="toc-box">
+            <div class="toc-title">目次</div>
+            <ul class="toc-list" set:html={post.tocHtml} />
+          </div>
+        )}
+        <div class="body-text" set:html={post.bodyHtml} />
+      </>
+    )}
+
+    {post.menu.length > 0 && (
+      <>
+        <div class="dl-section-label">献立メモ</div>
+        <div class="menu-list">
+          {post.menu.map(m => (
+            <div class="menu-item">
+              <span class="menu-name">{m.name}</span>
+              {m.desc && <span class="menu-desc">{m.desc}</span>}
+              {m.url && (
+                <a class="menu-link" href={m.url} target="_blank" rel={linkRel(m.sponsored)}
+                   referrerpolicy={m.sponsored ? 'no-referrer-when-downgrade' : undefined}>参考レシピを見る →</a>
+              )}
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {post.memoHtml && (
+      <>
+        <div class="dl-section-label">最後に</div>
+        <div class="memo" set:html={post.memoHtml} />
+      </>
+    )}
+
+    {tools.length > 0 && (
+      <>
+        <div class="dl-section-label">使ったもの</div>
+        <div class="tools-note"><a href="/tools">愛用しているものは、愛用品のページにまとめています →</a></div>
+      </>
+    )}
+  </article>
+</Base>

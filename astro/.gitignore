@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+# ビルドのたびに作り直すもの（元はリポジトリ直下の images と build.js の出力）
+public/images/
+public/_redirects

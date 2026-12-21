@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site, tools } from '../data';
+import { SITE_NAME } from '../site';
+
+const byId = new Map(tools.map(t => [t.id, t]));
+const groups = site.toolGroups.map(g => ({ ...g, items: g.ids.map(id => byId.get(id)!).filter(Boolean) }));
+---
+<Base
+  title={`愛用品｜${SITE_NAME}`}
+  path="/tools"
+  desc="毎日使っていて、心地がいいなと思うキッチン道具をまとめています。動画でよく聞かれるものも、こちらに置いています。"
+>
+  <SiteHeader active="愛用品" />
+
+  <div class="section-heading"><span class="ja">愛用しているもの</span><span class="en">– My favorites –</span></div>
+  <div class="tools-lead">
+    <p>毎日使っていて、心地がいいなと思うものをまとめています。</p>
+    <p>動画でよく聞かれるものも、こちらに置いています。</p>
+  </div>
+  <hr class="section-divider">
+
+  {groups.map((g, i) => (
+    <>
+      <div class="section-heading"><span class="ja">{g.name}</span>{g.en && <span class="en">{g.en}</span>}</div>
+      <div class="tool-grid">
+        {g.items.map(t => (
+          <div class="tool-card" id={`tool-${t.id}`}>
+            <div class="tool-photo">
+              {t.img ? <img src={t.img} alt={t.name} loading="lazy"> : <div class="no-img">写真なし</div>}
+            </div>
+            {t.size && <div class="tool-size">{t.size}</div>}
+            <div class="tool-title">{t.name}</div>
+            {t.noteHtml && <div class="tool-desc" set:html={t.noteHtml} />}
+            {t.shops.length > 0 && (
+              <div class="tool-shops">
+                {t.shops.map(s => (
+                  <a class="shop-btn" href={s.url} data-shop={s.label} data-tool={t.name} target="_blank"
+                     rel={s.sponsored ? 'nofollow sponsored noopener' : 'noopener'}
+                     referrerpolicy={s.sponsored ? 'no-referrer-when-downgrade' : undefined}>{s.label}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {i < groups.length - 1 && <hr class="section-divider">}
+    </>
+  ))}
+</Base>

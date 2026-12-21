@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Card from '../components/Card.astro';
+import { posts } from '../data';
+import { SITE_NAME } from '../site';
+
+const newPosts = posts.slice(0, 3);
+const pickups = posts.filter(p => p.pickup);
+// 検索は本文の文字も対象にする。本文は記事ページにあるので、文字だけを持たせる
+const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
+---
+<Base title={SITE_NAME} path="/">
+  <SiteHeader filter />
+
+  <div id="featured-sections">
+    <div class="section-heading"><span class="ja">新着記事</span><span class="en">– New post –</span></div>
+    <div class="scroll-row">{newPosts.map(p => <Card post={p} />)}</div>
+    <hr class="section-divider">
+    <div class="section-heading"><span class="ja">ピックアップ</span><span class="en">– Pick up –</span></div>
+    <div class="scroll-row">{pickups.map(p => <Card post={p} />)}</div>
+    <hr class="section-divider">
+    <div class="section-heading"><span class="ja">すべての記事</span><span class="en">– All posts –</span></div>
+  </div>
+  <div class="grid" id="card-grid">{posts.map(p => <Card post={p} />)}</div>
+  <div class="no-results" id="no-results" hidden>該当する記事が見つかりませんでした。</div>
+
+  <script is:inline define:vars={{ searchText }}>
+    var cards = document.querySelectorAll('#card-grid .card');
+    var navLinks = document.querySelectorAll('.nav a[data-cat]');
+    var input = document.getElementById('search-input');
+    var currentCat = 'all';
+
+    function render() {
+      var query = input.value.trim().toLowerCase();
+      var terms = query.split(/[\s\u3000]+/).filter(Boolean);
+      document.getElementById('featured-sections').hidden = currentCat !== 'all' || terms.length > 0;
+      var found = 0;
+      cards.forEach(function (card) {
+        var hay = searchText[card.dataset.id] || '';
+        var show = (currentCat === 'all' || card.dataset.cat === currentCat)
+          && terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        card.hidden = !show;
+        if (show) found++;
+      });
+      document.getElementById('no-results').hidden = found !== 0;
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      navLinks.forEach(function (a) { a.classList.toggle('active', a.dataset.cat === cat); });
+      render();
+    }
+
+    // 分類はページを読み直さずに切り替える。リンクにもしてあるので、新しいタブでも開ける
+    navLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        selectCat(a.dataset.cat);
+        history.replaceState(null, '', a.dataset.cat === 'all' ? '/' : '/?cat=' + encodeURIComponent(a.dataset.cat));
+      });
+    });
+    input.addEventListener('input', render);
+
+    // 記事ページや愛用品ページから「せいろごはん」などで戻ってきたときに、その分類で開く
+    var initialCat = new URLSearchParams(location.search).get('cat');
+    if (initialCat) selectCat(initialCat);
+  </script>
+</Base>
