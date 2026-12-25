@@ -23,30 +23,31 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     <section class="intro"><SiteIntro /></section>
 
     <section class="cat-menu" aria-labelledby="menu-title">
-      <h2 class="top-heading" id="menu-title">MENU</h2>
-      <div class="cat-grid">
+      <h2 class="top-heading" id="menu-title">カテゴリーから探す</h2>
+      <ul class="cat-list">
         {CATEGORY_MENU.map(c => (
-          <a class="cat-tile" href={c.href} data-cat={c.href.startsWith('/?cat=') ? c.name : undefined}>
-            <CategoryIcon name={c.icon} />
-            <span class="cat-name">{c.name}</span>
-            <span class="cat-en">{c.en}</span>
-          </a>
+          <li>
+            <a class="cat-link" href={c.href} data-cat={c.href.startsWith('/?cat=') ? c.name : undefined}>
+              <CategoryIcon name={c.icon} />
+              <span>{c.name}</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <div class="top-two">
       <section class="top-panel" aria-labelledby="pickup-title">
-        <h2 class="top-heading" id="pickup-title">Pick up<small>まず読んでほしい、おすすめの記事</small></h2>
+        <h2 class="top-heading" id="pickup-title">おすすめの記事</h2>
         <PickupList posts={pickups} />
       </section>
 
       <section class="top-panel" aria-labelledby="kw-title">
-        <h2 class="top-heading left" id="kw-title">Keywords<small>キーワードから探す</small></h2>
+        <h2 class="top-heading" id="kw-title">キーワードから探す</h2>
         <div class="kw-list">
           {KEYWORDS.map(k => <a class="kw" href={`/?q=${encodeURIComponent(k)}`} data-q={k}>{k}</a>)}
         </div>
-        <h2 class="top-heading left" id="search-title">Search<small>サイト内を検索する</small></h2>
+        <h2 class="top-heading" id="search-title">記事を検索する</h2>
         <label class="top-search">
           <span class="visually-hidden">キーワードで検索</span>
           <input type="search" id="top-search-input" placeholder="例：せいろ 朝ごはん">
@@ -55,11 +56,11 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     </div>
 
     <section aria-labelledby="new-title">
-      <h2 class="top-heading" id="new-title">New posts<small>新着記事</small></h2>
+      <h2 class="top-heading" id="new-title">新着記事</h2>
       <div class="scroll-row">{newPosts.map(p => <Card post={p} />)}</div>
     </section>
 
-    <h2 class="top-heading" id="all-title">All posts<small>すべての記事</small></h2>
+    <h2 class="top-heading" id="all-title">すべての記事</h2>
   </div>
 
   <div class="grid" id="card-grid">{posts.map(p => <Card post={p} />)}</div>

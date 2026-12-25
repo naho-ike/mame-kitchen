@@ -230,24 +230,23 @@ body {
 .intro { text-align: center; margin: 2.5rem auto; max-width: 40em; }
 .intro .site-desc { line-height: 2.1; }
 
-/* 見出し：英語を大きく、日本語を小さく添える */
-.top-heading { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: var(--text); margin: 3.5rem 0 1.5rem; line-height: 1.3; }
-.top-heading small { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--sub); margin-top: 4px; }
-.top-heading.left { text-align: left; font-size: 19px; margin: 0 0 1rem; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.cat-menu .top-heading { margin-top: 0; }
+/* 見出し：日本語で左寄せ。落ち着いた読みもの系の雰囲気に */
+.top-heading { font-size: 20px; font-weight: 700; letter-spacing: 0.04em; color: var(--text); margin: 3.5rem 0 1.25rem; line-height: 1.4; }
 
-/* 分類のボタン */
-.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.cat-tile { display: grid; justify-items: center; gap: 6px; padding: 22px 8px 18px; background: var(--main); color: #fff; text-decoration: none; transition: background 0.18s; }
-.cat-tile:hover, .cat-tile:focus-visible { background: var(--main-deep); }
-.cat-icon { width: 30px; height: 30px; }
-.cat-name { font-size: 15px; font-weight: 500; letter-spacing: 0.04em; }
-.cat-en { font-size: 10.5px; letter-spacing: 0.12em; opacity: 0.9; }
+/* カテゴリー：淡い色の箱に、線画アイコンと文字を2列で並べる */
+.cat-menu { background: var(--main-pale); padding: 2rem 2.25rem 1.75rem; margin-top: 3rem; }
+.cat-menu .top-heading { margin: 0 0 1.25rem; }
+.cat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+.cat-link { display: flex; align-items: center; gap: 12px; min-height: 52px; color: var(--text); text-decoration: none; font-size: 16px; letter-spacing: 0.06em; }
+.cat-link:hover span, .cat-link:focus-visible span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cat-icon { width: 24px; height: 24px; color: var(--sub); flex: none; }
 
 /* おすすめとキーワードを左右に並べる */
 .top-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 3.5rem calc(50% - 50vw) 0; padding: 2.5rem calc(50vw - 50%); background: var(--main-pale); }
 .top-panel { background: #fff; padding: 1.75rem 1.5rem; }
-.top-panel .top-heading { margin-top: 0; }
+.top-panel .top-heading { margin-top: 0; font-size: 18px; }
+.top-panel .top-heading + .kw-list { margin-top: 0; }
+#search-title { margin-top: 0; }
 
 .pickup-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
 .pickup-item { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; text-decoration: none; color: var(--text); }
@@ -268,11 +267,12 @@ body {
 @media (max-width: 768px) {
   .hero { margin-top: 1rem; }
   .intro { margin: 2rem auto; text-align: left; }
-  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .cat-tile { padding: 18px 6px 14px; }
+  .cat-menu { padding: 1.5rem 1.25rem 1.25rem; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50% + 1.25rem); padding-right: calc(50vw - 50% + 1.25rem); }
+  .cat-list { gap: 0 1rem; }
+  .cat-link { font-size: 15px; min-height: 48px; gap: 10px; }
   .top-two { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; padding-bottom: 2rem; gap: 14px; }
   .top-panel { padding: 1.5rem 1.1rem; }
   .pickup-item { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
   .pickup-title { font-size: 14px; }
-  .top-heading { font-size: 20px; margin-top: 3rem; }
+  .top-heading { font-size: 18px; margin-top: 3rem; }
 }
