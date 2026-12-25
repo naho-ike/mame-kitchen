@@ -182,3 +182,28 @@ body {
 /* 導入文 → 目次 → 本文の順。導入文は動画（またはタイトル）のすぐ下から始める */
 .intro-text { margin-top: 2rem; }
 .intro-text + .toc-box { margin-top: 0.5rem; }
+
+/* ===== 記事の雰囲気（参考：読みもの系の暮らしメディア） ===== */
+
+/* 段落の左右の端をそろえ、雑誌のような落ち着いた組みにする。
+   スマホでは「文節の切れ目で折り返す」と合わさると字間が広がりすぎるので、パソコン幅だけにする */
+@media (min-width: 769px) {
+  .body-text p, .memo p { text-align: justify; text-justify: inter-character; }
+}
+
+/* 写真の説明：小さな灰色の文字で、頭に▲を付ける（Notionの画像のキャプションに書いたもの） */
+.body-figure { margin: 2em 0; }
+.body-figure img { border-radius: 2px; }
+.body-figure figcaption { font-size: 12.5px; line-height: 1.8; color: var(--sub); margin-top: 8px; }
+.body-figure figcaption::before { content: '▲'; margin-right: 2px; }
+
+/* 商品は大きな箱ではなく、文章の流れを止めない控えめなリンクにする。
+   写真は本文に載せた自分の写真に任せ、ここでは商品名と買える場所だけを出す */
+.tool-embed { display: block; background: none; border: none; border-radius: 0; padding: 0; margin: 2.25em auto; max-width: 92%; text-align: center; }
+.tool-embed-photo, .tool-embed .tool-size { display: none; }
+.tool-embed-body { display: block; }
+.tool-embed-title { font-size: 13px; font-weight: 400; color: var(--sub); margin-bottom: 10px; }
+.tool-embed .tool-shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; padding-top: 0; }
+.tool-embed .shop-btn { min-height: 54px; font-size: 15px; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #cfcac3; border-radius: 4px; }
+.tool-embed .shop-btn::after { content: 'で見る'; }
+.tool-embed .shop-btn:hover, .tool-embed .shop-btn:focus-visible { background: var(--main-pale); border-color: var(--main); color: var(--text); }
