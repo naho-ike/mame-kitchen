@@ -11,18 +11,12 @@
   --sub: #6b6b6b;         /* 補足の文字。背景との差 5.3 */
   --line: #e4e2df;
   --bg: #fdfdfd;
-  /* 字体：パソコンに入っている游ゴシックを使う（Webフォントを読み込まない）。
-     游ゴシックの無いスマホではヒラギノ角ゴ、Androidでは Noto Sans JP になる */
-  --font-base: 'Yu Gothic Medium', '游ゴシック Medium', YuGothic, '游ゴシック体', -apple-system, BlinkMacSystemFont,
-    'ヒラギノ角ゴ ProN W3', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'メイリオ', Meiryo, 'Helvetica Neue', Arial, sans-serif;
-  /* 見出しはカッコ（「」『』（）【】など）を半分の幅に詰めて、引き締まって見えるようにする */
-  --font-heading: YakuHanJPs, var(--font-base);
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-base);
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
   letter-spacing: 0.02em;
 }
 
@@ -224,7 +218,3 @@ body {
   .tool-embed .tool-embed-photo img { width: 68px; height: 68px; aspect-ratio: 1 / 1; }
   .tool-embed .shop-btn { font-size: 14px; }
 }
-
-/* 見出しまわりは約物を詰める字体を重ねる */
-.site-title, .detail-title, .body-text .body-heading, .dl-section-label, .toc-title,
-.section-heading .ja, .card-title, .author-head, .tool-embed-title { font-family: var(--font-heading); }
