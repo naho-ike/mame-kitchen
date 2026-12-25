@@ -7,3 +7,19 @@ export const DEFAULT_DESC =
 export const AD_NOTICE = 'このサイトはアフィリエイト広告（Amazonアソシエイト含む）を掲載しています。';
 export const CATEGORIES = ['1週間献立', 'せいろごはん', '暮らし'];
 export const GA_ID = 'G-8MM6439TZJ';
+
+// ---- トップページ ----
+// いちばん上の大きな写真。リポジトリの images/ にある写真を指定する（あとで差し替えられる）
+export const HERO_IMAGE = '/images/posts/3d4c5d1ae84280c5bcc4f52be1d24637.jpg';
+export const HERO_ALT = '台所に並んだ、大きさの違う2つのせいろ';
+
+// 分類のボタン
+export const CATEGORY_MENU = [
+  { name: 'せいろごはん', en: 'SEIRO', href: `/?cat=${encodeURIComponent('せいろごはん')}`, icon: 'seiro' },
+  { name: '1週間献立', en: 'WEEKLY MENU', href: `/?cat=${encodeURIComponent('1週間献立')}`, icon: 'menu' },
+  { name: '暮らし', en: 'LIFE', href: `/?cat=${encodeURIComponent('暮らし')}`, icon: 'home' },
+  { name: '愛用品', en: 'FAVORITES', href: '/tools', icon: 'heart' },
+];
+
+// キーワード。押すとその言葉で記事を探す。記事に出てくる言葉から選んでいる
+export const KEYWORDS = ['せいろ', '献立', '朝ごはん', '副菜', '低脂質', 'ヘルシー', '時短', '作り置き', 'お弁当', '蒸し鶏', 'ストウブ', '防災'];

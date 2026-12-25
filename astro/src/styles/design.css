@@ -218,3 +218,61 @@ body {
   .tool-embed .tool-embed-photo img { width: 68px; height: 68px; aspect-ratio: 1 / 1; }
   .tool-embed .shop-btn { font-size: 14px; }
 }
+
+/* ===== トップページ ===== */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* いちばん上の大きな写真。画面の端から端まで */
+.hero { margin: 1.25rem calc(50% - 50vw) 0; height: clamp(220px, 38vw, 440px); background: var(--main-pale); }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.site-header:has(+ .hero) .pr-note { border-top: none; }
+
+.intro { text-align: center; margin: 2.5rem auto; max-width: 40em; }
+.intro .site-desc { line-height: 2.1; }
+
+/* 見出し：英語を大きく、日本語を小さく添える */
+.top-heading { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: var(--text); margin: 3.5rem 0 1.5rem; line-height: 1.3; }
+.top-heading small { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--sub); margin-top: 4px; }
+.top-heading.left { text-align: left; font-size: 19px; margin: 0 0 1rem; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.cat-menu .top-heading { margin-top: 0; }
+
+/* 分類のボタン */
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.cat-tile { display: grid; justify-items: center; gap: 6px; padding: 22px 8px 18px; background: var(--main); color: #fff; text-decoration: none; transition: background 0.18s; }
+.cat-tile:hover, .cat-tile:focus-visible { background: var(--main-deep); }
+.cat-icon { width: 30px; height: 30px; }
+.cat-name { font-size: 15px; font-weight: 500; letter-spacing: 0.04em; }
+.cat-en { font-size: 10.5px; letter-spacing: 0.12em; opacity: 0.9; }
+
+/* おすすめとキーワードを左右に並べる */
+.top-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 3.5rem calc(50% - 50vw) 0; padding: 2.5rem calc(50vw - 50%); background: var(--main-pale); }
+.top-panel { background: #fff; padding: 1.75rem 1.5rem; }
+.top-panel .top-heading { margin-top: 0; }
+
+.pickup-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+.pickup-item { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; text-decoration: none; color: var(--text); }
+.pickup-img { aspect-ratio: 16 / 10; background: var(--main-pale); overflow: hidden; }
+.pickup-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pickup-title { font-size: 15px; font-weight: 700; line-height: 1.6; }
+.pickup-cat { font-size: 12px; color: var(--sub); margin-top: 6px; }
+.pickup-item:hover .pickup-title { text-decoration: underline; text-decoration-color: var(--main); }
+
+.kw-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+.kw { font-size: 13px; color: var(--text); background: var(--main-pale); padding: 6px 12px; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.kw:hover, .kw:focus-visible { background: var(--main); color: #fff; }
+.top-search input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+.top-search input:focus-visible { outline: 2px solid var(--main); outline-offset: 1px; }
+
+#card-grid { margin-top: 0.5rem; }
+
+@media (max-width: 768px) {
+  .hero { margin-top: 1rem; }
+  .intro { margin: 2rem auto; text-align: left; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cat-tile { padding: 18px 6px 14px; }
+  .top-two { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; padding-bottom: 2rem; gap: 14px; }
+  .top-panel { padding: 1.5rem 1.1rem; }
+  .pickup-item { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+  .pickup-title { font-size: 14px; }
+  .top-heading { font-size: 20px; margin-top: 3rem; }
+}

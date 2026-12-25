@@ -7,8 +7,10 @@ interface Props { post: Post }
 const { post } = Astro.props;
 const yt = post.youtube;
 // ショートのサムネイルは縦長。maxresdefault を先に試し、無ければ mqdefault に戻す
-const thumb = yt ? `https://img.youtube.com/vi/${yt.id}/${yt.vertical ? 'maxresdefault' : 'mqdefault'}.jpg` : '';
-const fallback = yt?.vertical ? `this.onerror=null;this.src='https://img.youtube.com/vi/${yt.id}/mqdefault.jpg'` : undefined;
+// カードの写真は、記事に載せた自分の写真を使う。写真の無い記事は動画のサムネイル
+const ytThumb = yt ? `https://img.youtube.com/vi/${yt.id}/${yt.vertical ? 'maxresdefault' : 'mqdefault'}.jpg` : '';
+const thumb = post.image || ytThumb;
+const fallback = !post.image?.startsWith('/') && yt?.vertical ? `this.onerror=null;this.src='https://img.youtube.com/vi/${yt.id}/mqdefault.jpg'` : undefined;
 ---
 <a class="card" href={postPath(post)} data-id={post.id} data-cat={post.cat}>
   <div class="card-img">

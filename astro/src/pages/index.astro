@@ -1,42 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import Card from '../components/Card.astro';
 import SiteIntro from '../components/SiteIntro.astro';
+import Card from '../components/Card.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import PickupList from '../components/PickupList.astro';
 import { posts } from '../data';
-import { SITE_NAME } from '../site';
+import { SITE_NAME, HERO_IMAGE, HERO_ALT, CATEGORY_MENU, KEYWORDS } from '../site';
 
 const newPosts = posts.slice(0, 3);
-const pickups = posts.filter(p => p.pickup);
+// おすすめは Notion の「ピックアップ」。無ければ新しい順
+const pickups = (posts.some(p => p.pickup) ? posts.filter(p => p.pickup) : posts).slice(0, 4);
 // 検索は本文の文字も対象にする。本文は記事ページにあるので、文字だけを持たせる
 const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
 ---
-<Base title={SITE_NAME} path="/">
+<Base title={SITE_NAME} path="/" image={HERO_IMAGE}>
   <SiteHeader filter />
-  <section class="intro"><SiteIntro /></section>
+
+  <div class="hero"><img src={HERO_IMAGE} alt={HERO_ALT} fetchpriority="high"></div>
 
   <div id="featured-sections">
-    <div class="section-heading"><span class="ja">新着記事</span><span class="en">– New post –</span></div>
-    <div class="scroll-row">{newPosts.map(p => <Card post={p} />)}</div>
-    <hr class="section-divider">
-    <div class="section-heading"><span class="ja">ピックアップ</span><span class="en">– Pick up –</span></div>
-    <div class="scroll-row">{pickups.map(p => <Card post={p} />)}</div>
-    <hr class="section-divider">
-    <div class="section-heading"><span class="ja">すべての記事</span><span class="en">– All posts –</span></div>
+    <section class="intro"><SiteIntro /></section>
+
+    <section class="cat-menu" aria-labelledby="menu-title">
+      <h2 class="top-heading" id="menu-title">MENU</h2>
+      <div class="cat-grid">
+        {CATEGORY_MENU.map(c => (
+          <a class="cat-tile" href={c.href} data-cat={c.href.startsWith('/?cat=') ? c.name : undefined}>
+            <CategoryIcon name={c.icon} />
+            <span class="cat-name">{c.name}</span>
+            <span class="cat-en">{c.en}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="top-two">
+      <section class="top-panel" aria-labelledby="pickup-title">
+        <h2 class="top-heading" id="pickup-title">Pick up<small>まず読んでほしい、おすすめの記事</small></h2>
+        <PickupList posts={pickups} />
+      </section>
+
+      <section class="top-panel" aria-labelledby="kw-title">
+        <h2 class="top-heading left" id="kw-title">Keywords<small>キーワードから探す</small></h2>
+        <div class="kw-list">
+          {KEYWORDS.map(k => <a class="kw" href={`/?q=${encodeURIComponent(k)}`} data-q={k}>{k}</a>)}
+        </div>
+        <h2 class="top-heading left" id="search-title">Search<small>サイト内を検索する</small></h2>
+        <label class="top-search">
+          <span class="visually-hidden">キーワードで検索</span>
+          <input type="search" id="top-search-input" placeholder="例：せいろ 朝ごはん">
+        </label>
+      </section>
+    </div>
+
+    <section aria-labelledby="new-title">
+      <h2 class="top-heading" id="new-title">New posts<small>新着記事</small></h2>
+      <div class="scroll-row">{newPosts.map(p => <Card post={p} />)}</div>
+    </section>
+
+    <h2 class="top-heading" id="all-title">All posts<small>すべての記事</small></h2>
   </div>
+
   <div class="grid" id="card-grid">{posts.map(p => <Card post={p} />)}</div>
   <div class="no-results" id="no-results" hidden>該当する記事が見つかりませんでした。</div>
 
   <script is:inline define:vars={{ searchText }}>
     var cards = document.querySelectorAll('#card-grid .card');
     var navLinks = document.querySelectorAll('.nav a[data-cat]');
-    var input = document.getElementById('search-input');
-    var currentCat = 'all';
+    var inputs = [document.getElementById('search-input'), document.getElementById('top-search-input')].filter(Boolean);
+    var currentCat = 'all', query = '';
 
     function render() {
-      var query = input.value.trim().toLowerCase();
-      var terms = query.split(/[\s\u3000]+/).filter(Boolean);
-      document.getElementById('featured-sections').hidden = currentCat !== 'all' || terms.length > 0;
+      var terms = query.toLowerCase().split(/[\s\u3000]+/).filter(Boolean);
+      var filtering = currentCat !== 'all' || terms.length > 0;
+      document.getElementById('featured-sections').hidden = filtering;
+      document.querySelector('.hero').hidden = filtering;
       var found = 0;
       cards.forEach(function (card) {
         var hay = searchText[card.dataset.id] || '';
@@ -48,6 +87,12 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
       document.getElementById('no-results').hidden = found !== 0;
     }
 
+    function setQuery(q) {
+      query = q;
+      inputs.forEach(function (el) { if (el.value !== q) el.value = q; });
+      render();
+    }
+
     function selectCat(cat) {
       currentCat = cat;
       navLinks.forEach(function (a) { a.classList.toggle('active', a.dataset.cat === cat); });
@@ -55,17 +100,28 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     }
 
     // 分類はページを読み直さずに切り替える。リンクにもしてあるので、新しいタブでも開ける
-    navLinks.forEach(function (a) {
+    document.querySelectorAll('a[data-cat]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         selectCat(a.dataset.cat);
         history.replaceState(null, '', a.dataset.cat === 'all' ? '/' : '/?cat=' + encodeURIComponent(a.dataset.cat));
+        window.scrollTo(0, 0);
       });
     });
-    input.addEventListener('input', render);
+    // キーワードを押すと、その言葉で探す
+    document.querySelectorAll('a[data-q]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setQuery(a.dataset.q);
+        history.replaceState(null, '', '/?q=' + encodeURIComponent(a.dataset.q));
+        window.scrollTo(0, 0);
+      });
+    });
+    inputs.forEach(function (el) { el.addEventListener('input', function () { setQuery(el.value.trim()); }); });
 
-    // 記事ページや愛用品ページから「せいろごはん」などで戻ってきたときに、その分類で開く
-    var initialCat = new URLSearchParams(location.search).get('cat');
-    if (initialCat) selectCat(initialCat);
+    // 記事ページなどから「せいろごはん」やキーワードで戻ってきたときに、その状態で開く
+    var params = new URLSearchParams(location.search);
+    if (params.get('cat')) selectCat(params.get('cat'));
+    if (params.get('q')) setQuery(params.get('q'));
   </script>
 </Base>
