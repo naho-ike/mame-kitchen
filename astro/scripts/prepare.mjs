@@ -23,3 +23,12 @@ if (fs.existsSync(path.join(repoRoot, 'images'))) {
 const { redirects = [] } = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
 fs.writeFileSync(path.join(astroRoot, 'public', '_redirects'), redirects.length ? redirects.join('\n') + '\n' : '');
 console.log(`写真を用意しました / URLの転送 ${redirects.length / 2}件`);
+
+// 試作用URLでは、すべてのページを検索エンジンに載せない（本番では何もしない）
+const headersFile = path.join(astroRoot, 'public', '_headers');
+if (process.env.SITE_PREVIEW === '1') {
+  fs.writeFileSync(headersFile, '/*\n  X-Robots-Tag: noindex, nofollow\n');
+  console.log('試作用：検索エンジンに載せない設定にしました');
+} else {
+  fs.rmSync(headersFile, { force: true });
+}
