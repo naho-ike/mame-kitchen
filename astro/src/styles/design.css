@@ -276,3 +276,28 @@ body {
   .pickup-title { font-size: 14px; }
   .top-heading { font-size: 18px; margin-top: 3rem; }
 }
+
+/* ===== トップページの文字を一回り大きく（読みやすさ優先） ===== */
+.intro .site-desc { font-size: 16px; line-height: 2.1; }
+.intro .site-desc .profile { font-size: 14px; }
+.top-heading { font-size: 22px; }
+.top-panel .top-heading { font-size: 20px; }
+.cat-link { font-size: 17px; min-height: 56px; }
+.cat-icon { width: 26px; height: 26px; }
+.pickup-title { font-size: 16.5px; line-height: 1.65; }
+.pickup-cat { font-size: 13px; }
+.kw { font-size: 15px; padding: 7px 14px; min-height: 36px; }
+#featured-sections ~ .grid .card-cat, .scroll-row .card-cat { font-size: 13px; }
+#featured-sections ~ .grid .card-title, .scroll-row .card-title { font-size: 18px; }
+#featured-sections ~ .grid .card-date, .scroll-row .card-date { font-size: 13.5px; }
+
+@media (max-width: 768px) {
+  .intro .site-desc { font-size: 15px; line-height: 2; }
+  .intro .site-desc .profile { font-size: 13px; }
+  .top-heading { font-size: 20px; }
+  .top-panel .top-heading { font-size: 18px; }
+  .cat-link { font-size: 16px; min-height: 52px; }
+  .pickup-title { font-size: 15.5px; }
+  .kw { font-size: 14px; }
+  #featured-sections ~ .grid .card-title, .scroll-row .card-title { font-size: 16.5px; }
+}
