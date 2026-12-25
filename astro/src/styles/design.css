@@ -296,7 +296,8 @@ body {
   .intro .site-desc .profile { font-size: 13px; }
   .top-heading { font-size: 20px; }
   .top-panel .top-heading { font-size: 18px; }
-  .cat-link { font-size: 16px; min-height: 52px; }
+  .cat-link { font-size: 15px; min-height: 48px; }
+  .cat-icon { width: 22px; height: 22px; }
   .pickup-title { font-size: 15.5px; }
   .kw { font-size: 14px; }
   #featured-sections ~ .grid .card-title, .scroll-row .card-title { font-size: 16.5px; }
