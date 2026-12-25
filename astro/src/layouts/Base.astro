@@ -1,5 +1,7 @@
 ---
 // 全ページ共通の枠。リンクプレビュー（OGP）・検索結果の説明・アクセス解析をここでまとめる
+// 見出しのカッコを半分の幅で詰める字体（OFL）。ブログの中に同梱する
+import '../styles/yakuhan.css';
 import '../styles/site.css';
 import '../styles/design.css';
 import { SITE_URL, SITE_NAME, DEFAULT_DESC, GA_ID, CATEGORIES } from '../site';
@@ -37,9 +39,6 @@ const ogImage = !image ? '' : /^https?:\/\//.test(image) ? image : `${SITE_URL}$
   {ogImage && <meta property="og:image" content={ogImage}>}
   <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
   <style is:inline>* { -webkit-text-size-adjust: 100%; }</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
   <script is:inline define:vars={{ GA_ID }}>
     window.dataLayer = window.dataLayer || [];
