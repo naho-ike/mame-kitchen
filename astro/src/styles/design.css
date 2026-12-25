@@ -171,3 +171,6 @@ body {
 .author-text .site-desc { margin-top: 0; font-size: 14px; line-height: 1.9; }
 .author-text .site-desc br { display: none; }
 .site-desc .profile { color: var(--sub); }
+
+/* 見出しラベルのすぐ下に目次が来るときは、線が二重にならないよう目次の上の線を外す */
+.dl-section-label + .toc-box { border-top: none; padding-top: 0.5rem; }
