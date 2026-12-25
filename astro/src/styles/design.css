@@ -302,3 +302,45 @@ body {
   .kw { font-size: 14px; }
   #featured-sections ~ .grid .card-title, .scroll-row .card-title { font-size: 16.5px; }
 }
+
+/* ===== 愛用品ページ ===== */
+.tools-page { max-width: 860px; margin: 0 auto; }
+.tools-title { margin-top: 2.25rem; }
+.tools-lead { font-size: 15.5px; line-height: 2.1; color: var(--text); margin-top: 1.25rem; max-width: none; gap: 0; }
+.tools-jump { margin-top: 2.5rem; }
+.tools-jump .cat-link { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.tools-jump .cat-link::after { content: '↓'; color: var(--main-deep); font-size: 14px; margin-left: 8px; }
+.tools-count { margin-left: auto; font-size: 13px; color: var(--sub); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 分類の見出しは記事の見出しと同じ形（上下の線） */
+.tools-h2 {
+  font-size: 21px; font-weight: 700; line-height: 1.5; color: var(--text);
+  border-top: 2px solid var(--main); border-bottom: 2px solid var(--main);
+  padding: 0.85em 0.6em; margin: 3.5rem 0 1.75rem; scroll-margin-top: 1rem;
+}
+.tools-group { scroll-margin-top: 1rem; }
+
+/* 道具：パソコンでは2列。四角の写真、名前、ひとこと、控えめなボタン */
+.tools-page .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.tools-page .tool-card { display: flex; flex-direction: column; gap: 0; border-top: none; padding-top: 0; }
+.tools-page .tool-photo { aspect-ratio: 4 / 3; border-radius: 0; background: var(--main-pale); }
+.tools-page .tool-text { display: flex; flex-direction: column; gap: 8px; flex: 1; padding-top: 14px; }
+.tools-page .tool-size { color: var(--sub); }
+.tools-page .tool-title { font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--text); margin: 0; }
+.tools-page .tool-desc { font-size: 15px; line-height: 2; color: var(--text); }
+.tools-page .tool-shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 10px; }
+.tools-page .shop-btn { min-height: 46px; font-size: 14.5px; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #cfcac3; border-radius: 4px; }
+.tools-page .shop-btn::after { content: 'で見る'; }
+.tools-page .shop-btn:hover, .tools-page .shop-btn:focus-visible { background: var(--main-pale); border-color: var(--main); color: var(--text); }
+
+@media (max-width: 768px) {
+  .tools-title { margin-top: 1.75rem; }
+  .tools-lead { font-size: 15px; line-height: 2; }
+  .tools-jump { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+  .tools-jump .cat-list { grid-template-columns: minmax(0, 1fr); }
+  .tools-h2 { font-size: 19px; margin-top: 3rem; }
+  .tools-page .tool-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .tools-page .tool-title { font-size: 16px; }
+}

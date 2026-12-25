@@ -14,38 +14,58 @@ const groups = site.toolGroups.map(g => ({ ...g, items: g.ids.map(id => byId.get
 >
   <SiteHeader active="愛用品" />
 
-  <div class="section-heading"><span class="ja">愛用しているもの</span><span class="en">– My favorites –</span></div>
-  <div class="tools-lead">
-    <p>毎日使っていて、心地がいいなと思うものをまとめています。</p>
-    <p>動画でよく聞かれるものも、こちらに置いています。</p>
-  </div>
-  <hr class="section-divider">
+  <nav class="breadcrumb" aria-label="現在地">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li>愛用品</li>
+    </ol>
+  </nav>
 
-  {groups.map((g, i) => (
-    <>
-      <div class="section-heading"><span class="ja">{g.name}</span>{g.en && <span class="en">{g.en}</span>}</div>
-      <div class="tool-grid">
-        {g.items.map(t => (
-          <div class="tool-card" id={`tool-${t.id}`}>
-            <div class="tool-photo">
-              {t.img ? <img src={t.img} alt={t.name} loading="lazy"> : <div class="no-img">写真なし</div>}
-            </div>
-            {t.size && <div class="tool-size">{t.size}</div>}
-            <div class="tool-title">{t.name}</div>
-            {t.noteHtml && <div class="tool-desc" set:html={t.noteHtml} />}
-            {t.shops.length > 0 && (
-              <div class="tool-shops">
-                {t.shops.map(s => (
-                  <a class="shop-btn" href={s.url} data-shop={s.label} data-tool={t.name} target="_blank"
-                     rel={s.sponsored ? 'nofollow sponsored noopener' : 'noopener'}
-                     referrerpolicy={s.sponsored ? 'no-referrer-when-downgrade' : undefined}>{s.label}</a>
-                ))}
+  <div class="tools-page">
+    <h1 class="detail-title tools-title">愛用しているもの</h1>
+    <div class="tools-lead">
+      <p>毎日使っていて、心地がいいなと思うものをまとめています。</p>
+      <p>動画でよく聞かれるものも、こちらに置いています。</p>
+    </div>
+
+    {groups.length > 1 && (
+      <nav class="cat-menu tools-jump" aria-labelledby="jump-title">
+        <h2 class="top-heading" id="jump-title">カテゴリーから探す</h2>
+        <ul class="cat-list">
+          {groups.map((g, i) => (
+            <li><a class="cat-link" href={`#group-${i + 1}`}><span>{g.name}</span><span class="tools-count">{g.items.length}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {groups.map((g, i) => (
+      <section class="tools-group" id={`group-${i + 1}`} aria-labelledby={`group-${i + 1}-title`}>
+        <h2 class="tools-h2" id={`group-${i + 1}-title`}>{g.name}</h2>
+        <div class="tool-grid">
+          {g.items.map(t => (
+            <div class="tool-card" id={`tool-${t.id}`}>
+              <div class="tool-photo">
+                {t.img ? <img src={t.img} alt={t.name} loading="lazy"> : <div class="no-img">写真なし</div>}
               </div>
-            )}
-          </div>
-        ))}
-      </div>
-      {i < groups.length - 1 && <hr class="section-divider">}
-    </>
-  ))}
+              <div class="tool-text">
+                {t.size && <div class="tool-size">{t.size}</div>}
+                <h3 class="tool-title">{t.name}</h3>
+                {t.noteHtml && <div class="tool-desc" set:html={t.noteHtml} />}
+                {t.shops.length > 0 && (
+                  <div class="tool-shops">
+                    {t.shops.map(s => (
+                      <a class="shop-btn" href={s.url} data-shop={s.label} data-tool={t.name} target="_blank"
+                         rel={s.sponsored ? 'nofollow sponsored noopener' : 'noopener'}
+                         referrerpolicy={s.sponsored ? 'no-referrer-when-downgrade' : undefined}>{s.label}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </Base>
