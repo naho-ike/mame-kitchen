@@ -104,6 +104,8 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     document.querySelectorAll('a[data-cat]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
+        // 分類を選んだら、入力中のキーワードは消して、その分類の記事をすべて出す
+        query = ''; inputs.forEach(function (el) { el.value = ''; });
         selectCat(a.dataset.cat);
         history.replaceState(null, '', a.dataset.cat === 'all' ? '/' : '/?cat=' + encodeURIComponent(a.dataset.cat));
         window.scrollTo(0, 0);
@@ -113,6 +115,9 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     document.querySelectorAll('a[data-q]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
+        // キーワードは、選んでいた分類にかかわらず全部の記事から探す
+        currentCat = 'all';
+        navLinks.forEach(function (n) { n.classList.toggle('active', n.dataset.cat === 'all'); });
         setQuery(a.dataset.q);
         history.replaceState(null, '', '/?q=' + encodeURIComponent(a.dataset.q));
         window.scrollTo(0, 0);

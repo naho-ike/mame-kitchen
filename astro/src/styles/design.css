@@ -344,3 +344,37 @@ html { scroll-behavior: smooth; }
   .tools-page .tool-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
   .tools-page .tool-title { font-size: 16px; }
 }
+
+/* ===== スマホのメニュー（右上の MENU から右に出てくる） ===== */
+.menu-btn { display: none; }
+.menu-drawer { display: none; }
+
+@media (max-width: 768px) {
+  .site-head-row { position: relative; }
+  .menu-btn {
+    display: grid; justify-items: center; gap: 4px; position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+    min-width: 48px; min-height: 48px; padding: 4px; background: none; border: none; color: var(--text); font: inherit; cursor: pointer;
+  }
+  .menu-btn span { font-size: 10px; letter-spacing: 0.08em; }
+  .site-title { padding: 0 52px; }
+  /* 横に並ぶ分類と、上の検索はメニューに入れたので隠す（トップの検索は本文の中にある） */
+  .site-header .nav-row { display: none; }
+
+  .menu-drawer[open] { display: block; }
+  .menu-drawer {
+    position: fixed; inset: 0 0 0 auto; margin: 0; width: min(86vw, 360px); max-width: none; height: 100%; max-height: none;
+    border: none; padding: 1.25rem 1.5rem 3rem; background: var(--bg); color: var(--text); overflow-y: auto;
+    animation: drawer-in 0.22s ease-out;
+  }
+  .menu-drawer::backdrop { background: rgba(40, 36, 32, 0.45); }
+  .menu-close { display: grid; place-items: center; margin-left: auto; width: 48px; height: 48px; background: none; border: none; color: var(--text); cursor: pointer; }
+  .drawer-heading { display: flex; align-items: center; gap: 1rem; font-size: 16px; font-weight: 700; letter-spacing: 0.1em; margin: 1rem 0 0.75rem; }
+  .drawer-heading::before, .drawer-heading::after { content: ''; flex: 1; border-top: 1px solid var(--text); }
+  .drawer-list { list-style: none; margin: 0 0 2rem; padding: 0; }
+  .drawer-list a { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 16px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .drawer-list a::before { content: '›'; color: var(--sub); font-size: 18px; }
+  .drawer-kw { display: flex; flex-wrap: wrap; gap: 8px; }
+  .drawer-kw a { font-size: 14px; color: var(--text); background: var(--main-pale); padding: 7px 12px; min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; }
+}
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-drawer { animation: none; } }

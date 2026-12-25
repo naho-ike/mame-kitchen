@@ -1,7 +1,7 @@
 ---
 // サイト名・ナビ・広告の表示。
 // トップページでは分類を「その場で絞り込み」、ほかのページでは「トップへのリンク」にする
-import { SITE_NAME, AD_NOTICE, CATEGORIES } from '../site';
+import { SITE_NAME, AD_NOTICE, CATEGORIES, KEYWORDS } from '../site';
 import { tools } from '../data';
 
 interface Props {
@@ -15,6 +15,10 @@ const hasTools = tools.length > 0;
 <header class="site-header">
   <div class="site-head-row">
     <a class="site-title" href="/">{SITE_NAME}</a>
+    <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" aria-controls="menu-drawer">
+      <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1h24M1 9h24M1 17h24"/></svg>
+      <span>MENU</span>
+    </button>
     <div class="nav-row">
       <nav class="nav" aria-label="分類">
         {filter ? (
@@ -42,3 +46,33 @@ const hasTools = tools.length > 0;
   </div>
   <p class="pr-note">{AD_NOTICE}</p>
 </header>
+
+<!-- スマホで右上の「MENU」を押すと右から出てくるメニュー -->
+<dialog class="menu-drawer" id="menu-drawer" aria-labelledby="menu-drawer-title">
+  <button type="button" class="menu-close" id="menu-close" aria-label="メニューを閉じる">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l18 18M20 2 2 20"/></svg>
+  </button>
+  <p class="drawer-heading" id="menu-drawer-title">MENU</p>
+  <ul class="drawer-list">
+    <li><a href="/" data-cat={filter ? 'all' : undefined}>ホーム</a></li>
+    {CATEGORIES.map(c => <li><a href={`/?cat=${encodeURIComponent(c)}`} data-cat={filter ? c : undefined}>{c}</a></li>)}
+    {hasTools && <li><a href="/tools">愛用品</a></li>}
+  </ul>
+  <p class="drawer-heading">キーワード</p>
+  <div class="drawer-kw">
+    {KEYWORDS.map(k => <a href={`/?q=${encodeURIComponent(k)}`} data-q={filter ? k : undefined}>{k}</a>)}
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var d = document.getElementById('menu-drawer');
+    if (!d || !d.showModal) return;
+    document.getElementById('menu-open').addEventListener('click', function () { d.showModal(); });
+    document.getElementById('menu-close').addEventListener('click', function () { d.close(); });
+    // 暗くなった部分を押しても閉じる
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    // メニューの中のリンクを押したら閉じる（トップページではその場で絞り込むため）
+    d.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });
+  })();
+</script>
