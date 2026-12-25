@@ -198,12 +198,23 @@ body {
 .body-figure figcaption::before { content: '▲'; margin-right: 2px; }
 
 /* 商品は大きな箱ではなく、文章の流れを止めない控えめなリンクにする。
-   写真は本文に載せた自分の写真に任せ、ここでは商品名と買える場所だけを出す */
-.tool-embed { display: block; background: none; border: none; border-radius: 0; padding: 0; margin: 2.25em auto; max-width: 92%; text-align: center; }
-.tool-embed-photo, .tool-embed .tool-size { display: none; }
+   写真は左に小さく置き、右に商品名と買える場所を並べる */
+.tool-embed { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; background: none; border: none; border-radius: 0; padding: 0; margin: 2.25em auto; max-width: 560px; text-align: left; }
+.tool-embed:not(:has(.tool-embed-photo)) { display: block; max-width: 92%; text-align: center; }
+.tool-embed .tool-embed-photo { display: block; width: 84px; flex: none; }
+.tool-embed .tool-embed-photo img { width: 84px; height: 84px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 3px; }
+.tool-embed .tool-size { display: none; }
 .tool-embed-body { display: block; }
-.tool-embed-title { font-size: 13px; font-weight: 400; color: var(--sub); margin-bottom: 10px; }
+.tool-embed-title { font-size: 13px; font-weight: 400; color: var(--sub); margin-bottom: 8px; line-height: 1.6; }
 .tool-embed .tool-shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; padding-top: 0; }
-.tool-embed .shop-btn { min-height: 54px; font-size: 15px; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #cfcac3; border-radius: 4px; }
+.tool-embed .shop-btn { min-height: 48px; font-size: 15px; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #cfcac3; border-radius: 4px; }
 .tool-embed .shop-btn::after { content: 'で見る'; }
 .tool-embed .shop-btn:hover, .tool-embed .shop-btn:focus-visible { background: var(--main-pale); border-color: var(--main); color: var(--text); }
+
+@media (max-width: 768px) {
+  /* スマホでも写真は左に小さく。もとのデザインの「写真を上に大きく」を打ち消す */
+  .tool-embed { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; max-width: none; }
+  .tool-embed .tool-embed-photo { width: 68px; }
+  .tool-embed .tool-embed-photo img { width: 68px; height: 68px; aspect-ratio: 1 / 1; }
+  .tool-embed .shop-btn { font-size: 14px; }
+}
