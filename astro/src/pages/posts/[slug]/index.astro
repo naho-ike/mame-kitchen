@@ -26,6 +26,11 @@ const sameCat = posts.filter(p => p.slug !== post.slug && p.cat === post.cat);
 const others = posts.filter(p => p.slug !== post.slug && p.cat !== post.cat);
 const related = [...sameCat, ...others].slice(0, 3);
 
+// 目次は、導入文のあと・最初の見出しの直前に置く（導入文 → 目次 → 本文）
+const firstHeading = post.bodyHtml.search(/<h[23] class="body-heading/);
+const introHtml = firstHeading > 0 ? post.bodyHtml.slice(0, firstHeading) : '';
+const mainHtml = firstHeading > 0 ? post.bodyHtml.slice(firstHeading) : post.bodyHtml;
+
 const pageUrl = `${SITE_URL}${postPath(post)}`;
 const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(pageUrl)}`;
 const shareLine = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
@@ -58,14 +63,15 @@ const shareLine = `https://social-plugins.line.me/lineit/share?url=${encodeURICo
 
     {post.bodyHtml && (
       <>
-        <div class="dl-section-label">{post.lead}</div>
+        {/* 本文の前の「このごはんについて」の見出しは置かない。導入文と目次で始まりが分かるため */}
+        {introHtml && <div class="body-text intro-text" set:html={introHtml} />}
         {post.tocHtml && (
           <div class="toc-box">
             <div class="toc-title">目次</div>
             <ul class="toc-list" set:html={post.tocHtml} />
           </div>
         )}
-        <div class="body-text" set:html={post.bodyHtml} />
+        <div class="body-text" set:html={mainHtml} />
       </>
     )}
 
