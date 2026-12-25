@@ -1,0 +1,173 @@
+/*
+  新しいデザイン（参考：読みやすさに定評のあるブログテーマの考え方）
+  いまの見た目（site.css）の上に重ねて、変えるところだけを書く。
+  色はグレージュ1色を軸にし、文字は真っ黒ではない濃いグレーで統一する。
+*/
+:root {
+  --main: #a5a19b;        /* グレージュ。線・帯・タグに使う（文字には使わない） */
+  --main-deep: #7d786f;   /* グレージュの濃い色。文字に使っても読める濃さ */
+  --main-pale: #f4f3f1;   /* グレージュの淡い色。箱の背景 */
+  --text: #444;
+  --sub: #6b6b6b;         /* 補足の文字。背景との差 5.3 */
+  --line: #e4e2df;
+  --bg: #fdfdfd;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* ---- ヘッダー ---- */
+.site { padding-top: 0; }
+.site-header { border-bottom: none; padding: 1.75rem 0 0; margin-bottom: 0; }
+.site-head-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.site-title { font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: var(--text); }
+.site-header .nav-row { margin-top: 0; }
+.nav { gap: 1.5rem; }
+.nav a { color: var(--text); font-size: 14px; }
+.nav a.active { color: var(--text); border-bottom: 2px solid var(--main); }
+.site-header .pr-note {
+  display: block; margin: 1.25rem 0 0; padding: 6px 0; background: none; border-top: 1px solid var(--line);
+  border-radius: 0; font-size: 11.5px; color: var(--sub);
+}
+.site-header + * { margin-top: 0; }
+
+/* ---- パンくず ---- */
+.breadcrumb { font-size: 12px; color: var(--sub); background: var(--main-pale); margin: 0 calc(50% - 50vw) 0; padding: 10px calc(50vw - 50%); }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; max-width: 860px; margin: 0 auto; padding: 0; }
+.breadcrumb li:not(:last-child)::after { content: '›'; margin: 0 8px; color: var(--main); }
+.breadcrumb a { color: var(--sub); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* ---- 記事の冒頭 ---- */
+.back-btn { display: none; }
+.post-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; align-items: start; margin: 2rem 0 0; }
+.post-date { text-align: center; color: var(--sub); line-height: 1.25; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.post-date .y { display: block; font-size: 12px; }
+.post-date .md { display: block; font-size: 20px; color: var(--text); }
+.detail-title { font-size: 24px; font-weight: 700; line-height: 1.5; margin: 0; color: var(--text); }
+.post-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag-cat { font-size: 12px; color: #fff; background: var(--main-deep); padding: 3px 10px; text-decoration: none; }
+.tag-ad { font-size: 12px; color: var(--text); border: 1px solid var(--text); padding: 2px 8px; }
+.detail-cat, .detail-date { display: none; }
+.yt-wrap { margin: 1.75rem 0 0; border-radius: 0; }
+
+/* ---- 見出しラベル（このごはんについて／献立メモ／最後に） ---- */
+.dl-section-label {
+  font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--main); padding-bottom: 8px; margin: 3.5rem 0 1.5rem;
+}
+
+/* ---- 目次 ---- */
+.toc-box { background: none; border-top: 2px solid var(--main); border-bottom: 2px solid var(--main); border-radius: 0; padding: 1.25rem 0.5rem; margin: 0 0 2.5rem; }
+.toc-title { text-align: center; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+.toc-list { gap: 8px; padding-left: 1.4em; list-style: disc; }
+.toc-list li::marker { color: var(--main); }
+.toc-list a { font-size: 14.5px; color: var(--text); line-height: 1.6; }
+.toc-list .toc-h3 { margin-left: 1.2em; list-style: circle; }
+.toc-list .toc-h3 a { font-size: 13.5px; color: var(--sub); }
+
+/* ---- 本文 ---- */
+.body-text { line-height: 2; }
+.body-text p { margin-bottom: 1.6em; }
+.body-text a { color: var(--text); text-decoration-color: var(--main); text-decoration-thickness: 1px; }
+.body-text strong { background: linear-gradient(transparent 62%, #ece7df 62%); font-weight: 700; }
+
+/* 大見出し：上下に線。小見出し：左に太い線 */
+.body-text .body-heading { border-top: none; padding-top: 0; }
+.body-text .body-h2,
+.body-text .body-h2:first-child {
+  font-size: 21px; font-weight: 700; line-height: 1.5; color: var(--text);
+  border-top: 2px solid var(--main); border-bottom: 2px solid var(--main);
+  padding: 0.85em 0.6em; margin: 3.5em 0 1.6em;
+}
+.body-text .body-h2:first-child { margin-top: 0.5em; }
+.body-text .body-h3,
+.body-text .body-h3:first-child {
+  font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--text);
+  border-top: none; border-left: 4px solid var(--main);
+  padding: 0.2em 0 0.2em 14px; margin: 2.5em 0 1.25em;
+}
+
+.body-figure figcaption { color: var(--sub); }
+.body-quote { border-left-color: var(--main); background: var(--main-pale); padding: 1em 1.25em; color: var(--text); }
+.body-list li::marker { color: var(--main); }
+
+/* ---- 道具カード（記事の中） ---- */
+.tool-embed { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.tool-embed-title { color: var(--text); font-weight: 700; }
+.shop-btn { color: var(--text); border: 1px solid var(--main); border-radius: 3px; min-height: 44px; font-weight: 500; text-decoration: none !important; background: #fff; }
+.shop-btn:hover, .shop-btn:focus-visible { background: var(--main-deep); border-color: var(--main-deep); color: #fff; }
+.tool-size { color: var(--sub); }
+
+/* ---- 献立メモ・最後に・使ったもの ---- */
+.menu-item { background: var(--main-pale); border-radius: 0; border-left: 3px solid var(--main); }
+.menu-name { font-weight: 700; color: var(--text); }
+.menu-desc { color: var(--sub); }
+.menu-link { color: var(--main-deep); }
+.memo { background: var(--main-pale); border-radius: 0; color: var(--text); }
+.tools-note { background: none; border: 1px solid var(--line); border-radius: 0; }
+.tools-note a { color: var(--text); }
+
+/* ---- 記事の最後 ---- */
+.share { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 3.5rem 0 0; flex-wrap: wrap; }
+.share-label { width: 100%; text-align: center; font-size: 13px; color: var(--sub); letter-spacing: 0.1em; }
+.share a { min-width: 110px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; text-decoration: none; border-radius: 3px; }
+.share .x { background: #222; }
+.share .line { background: #06a35d; }
+
+.related { margin-top: 3.5rem; }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.related .card-img { aspect-ratio: 16 / 9; border-radius: 0; }
+.related .card-title { font-size: 14.5px; line-height: 1.6; }
+
+.author { margin-top: 3.5rem; border: 1px solid var(--line); padding: 1.5rem; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+.author-head { grid-column: 1 / -1; font-size: 14px; font-weight: 700; text-align: center; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.author-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.author-name { font-weight: 700; }
+.author-text { font-size: 14px; line-height: 1.9; color: var(--text); margin-top: 4px; }
+.author-link { grid-column: 2; font-size: 13px; color: var(--main-deep); margin-top: 8px; }
+
+/* ---- カード（一覧） ---- */
+.card-img { border-radius: 0; }
+.card-cat { color: var(--main-deep); font-weight: 500; }
+.card-title { color: var(--text); font-weight: 500; }
+.card-date { color: var(--sub); }
+.section-heading .ja { font-weight: 700; }
+.section-heading .en { color: var(--sub); }
+
+/* ---- フッター ---- */
+.site-footer { margin: 4rem calc(50% - 50vw) 0; padding: 2.5rem calc(50vw - 50%) 2rem; background: var(--main-pale); text-align: center; font-size: 13px; color: var(--sub); }
+.site-footer .f-title { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.06em; }
+.site-footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 1rem 0; }
+.site-footer a { color: var(--text); text-decoration: none; }
+.site-footer small { display: block; margin-top: 1rem; }
+
+@media (max-width: 768px) {
+  .site-header { padding-top: 1rem; }
+  .site-head-row { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .site-title { font-size: 19px; text-align: center; }
+  .site-header .nav-row { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .nav { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; gap: 1.25rem; padding-bottom: 4px; scrollbar-width: none; }
+  .nav a { white-space: nowrap; }
+  .detail-title { font-size: 20px; }
+  .post-head { gap: 0 14px; margin-top: 1.5rem; }
+  .post-date .md { font-size: 17px; }
+  .body-text .body-h2, .body-text .body-h2:first-child { font-size: 19px; }
+  .body-text .body-h3, .body-text .body-h3:first-child { font-size: 17px; }
+  .related-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .related .card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 12px; align-items: start; }
+  .related .card-img { grid-row: span 3; aspect-ratio: 4 / 3; }
+  .author { grid-template-columns: 52px minmax(0, 1fr); padding: 1.25rem; }
+  .author-icon { width: 52px; height: 52px; font-size: 18px; }
+}
+
+/* ---- トップの紹介文・書いた人の中の紹介文 ---- */
+.intro { margin: 1.75rem 0 2.5rem; }
+.intro .site-desc { margin-top: 0; font-size: 14px; color: var(--text); }
+.author-text .site-desc { margin-top: 0; font-size: 14px; line-height: 1.9; }
+.author-text .site-desc br { display: none; }
+.site-desc .profile { color: var(--sub); }

@@ -1,9 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteIntro from '../../../components/SiteIntro.astro';
+import Card from '../../../components/Card.astro';
 import { posts, tools, postPath } from '../../../data';
 import type { Post } from '../../../data/types';
-import { SITE_NAME } from '../../../site';
+import { SITE_NAME, SITE_URL } from '../../../site';
 
 export function getStaticPaths() {
   return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
@@ -13,15 +15,40 @@ interface Props { post: Post }
 const { post } = Astro.props;
 const yt = post.youtube;
 const linkRel = (sponsored: boolean) => (sponsored ? 'nofollow sponsored noopener' : 'noopener');
+
+// 日付は「2026」と「09/19」に分けて、タイトルの左に置く
+const [y = '', m = '', d = ''] = post.date.split('.');
+// 広告リンクを含む記事には「広告」の印を付ける
+const hasAd = /rel="[^"]*sponsored/.test(post.bodyHtml) || post.menu.some(item => item.sponsored);
+
+// 次に読みたい記事：同じ分類から新しい順に3つ。足りなければほかの記事で埋める
+const sameCat = posts.filter(p => p.slug !== post.slug && p.cat === post.cat);
+const others = posts.filter(p => p.slug !== post.slug && p.cat !== post.cat);
+const related = [...sameCat, ...others].slice(0, 3);
+
+const pageUrl = `${SITE_URL}${postPath(post)}`;
+const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(pageUrl)}`;
+const shareLine = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
 ---
 <Base title={`${post.title}｜${SITE_NAME}`} path={postPath(post)} desc={post.desc} image={post.image} type="article">
   <SiteHeader active={post.cat} />
-  <a class="back-btn" href="/">← 一覧に戻る</a>
+
+  <nav class="breadcrumb" aria-label="現在地">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li><a href={`/?cat=${encodeURIComponent(post.cat)}`}>{post.cat}</a></li>
+    </ol>
+  </nav>
 
   <article class="detail-inner" data-id={post.id}>
-    <div class="detail-cat">{post.cat}</div>
-    <h1 class="detail-title">{post.title}</h1>
-    <div class="detail-date">{post.date}</div>
+    <div class="post-head">
+      <time class="post-date" datetime={`${y}-${m}-${d}`}><span class="y">{y}</span><span class="md">{m}/{d}</span></time>
+      <h1 class="detail-title">{post.title}</h1>
+      <div class="post-tags">
+        {hasAd && <span class="tag-ad">広告</span>}
+        <a class="tag-cat" href={`/?cat=${encodeURIComponent(post.cat)}`}>{post.cat}</a>
+      </div>
+    </div>
 
     {yt && (
       <div class:list={['yt-wrap', { 'yt-short': yt.vertical }]}>
@@ -73,5 +100,28 @@ const linkRel = (sponsored: boolean) => (sponsored ? 'nofollow sponsored noopene
         <div class="tools-note"><a href="/tools">愛用しているものは、愛用品のページにまとめています →</a></div>
       </>
     )}
+
+    <div class="share">
+      <span class="share-label">この記事をシェアする</span>
+      <a class="x" href={shareX} target="_blank" rel="noopener">X（Twitter）</a>
+      <a class="line" href={shareLine} target="_blank" rel="noopener">LINE</a>
+    </div>
   </article>
+
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="related-title">
+      <div class="dl-section-label" id="related-title">次に読みたい記事</div>
+      <div class="related-grid">{related.map(p => <Card post={p} />)}</div>
+    </section>
+  )}
+
+  <section class="author" aria-labelledby="author-title">
+    <div class="author-head" id="author-title">この記事を書いた人</div>
+    <div class="author-icon" aria-hidden="true">m</div>
+    <div>
+      <div class="author-name">mame</div>
+      <div class="author-text"><SiteIntro /></div>
+    </div>
+    <a class="author-link" href="/">記事の一覧を見る →</a>
+  </section>
 </Base>

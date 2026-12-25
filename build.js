@@ -481,8 +481,8 @@ function blocksToHtml(blocks, idPrefix) {
           flushLines();
           headingIndex++;
           const anchorId = `${idPrefix}heading-${headingIndex}`;
-          html += `<h3 class="body-heading" id="${anchorId}">${safeHtml(pasted[1])}</h3>`;
-          toc += `<li><a href="#${anchorId}">${safeHtml(pasted[1])}</a></li>`;
+          html += `<h2 class="body-heading body-h2" id="${anchorId}">${safeHtml(pasted[1])}</h2>`;
+          toc += `<li class="toc-h2"><a href="#${anchorId}">${safeHtml(pasted[1])}</a></li>`;
           continue;
         }
 
@@ -490,10 +490,12 @@ function blocksToHtml(blocks, idPrefix) {
       }
       flushLines();
     } else if (t === 'heading_1' || t === 'heading_2' || t === 'heading_3') {
+      // Notion の 見出し1・2 は大見出し、見出し3 は小見出し
+      const level = t === 'heading_3' ? 3 : 2;
       headingIndex++;
       const anchorId = `${idPrefix}heading-${headingIndex}`;
-      html += `<h3 class="body-heading" id="${anchorId}">${richTextToHtml(b[t].rich_text)}</h3>`;
-      toc += `<li><a href="#${anchorId}">${safeHtml(plainOf(b[t].rich_text))}</a></li>`;
+      html += `<h${level} class="body-heading body-h${level}" id="${anchorId}">${richTextToHtml(b[t].rich_text)}</h${level}>`;
+      toc += `<li class="toc-h${level}"><a href="#${anchorId}">${safeHtml(plainOf(b[t].rich_text))}</a></li>`;
     } else if (t === 'image') {
       if (!b.localSrc) continue; // 取得に失敗した画像は出さない
       const caption = richTextToHtml(b.image.caption);
@@ -577,8 +579,8 @@ function textToHtml(str, idPrefix = '') {
       headingIndex++;
       const headingText = headingMatch[1];
       const anchorId = `${idPrefix}heading-${headingIndex}`;
-      html += `<h3 class="body-heading" id="${anchorId}">${safeHtml(headingText)}</h3>`;
-      toc += `<li><a href="#${anchorId}">${safeHtml(headingText)}</a></li>`;
+      html += `<h2 class="body-heading body-h2" id="${anchorId}">${safeHtml(headingText)}</h2>`;
+      toc += `<li class="toc-h2"><a href="#${anchorId}">${safeHtml(headingText)}</a></li>`;
     } else if (line.trim() === '') {
       flush(); // 空行が段落の区切りになる
     } else {

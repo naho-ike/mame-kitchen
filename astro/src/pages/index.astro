@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Card from '../components/Card.astro';
+import SiteIntro from '../components/SiteIntro.astro';
 import { posts } from '../data';
 import { SITE_NAME } from '../site';
 
@@ -12,6 +13,7 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
 ---
 <Base title={SITE_NAME} path="/">
   <SiteHeader filter />
+  <section class="intro"><SiteIntro /></section>
 
   <div id="featured-sections">
     <div class="section-heading"><span class="ja">新着記事</span><span class="en">– New post –</span></div>
