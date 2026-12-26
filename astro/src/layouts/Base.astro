@@ -2,7 +2,8 @@
 // 全ページ共通の枠。リンクプレビュー（OGP）・検索結果の説明・アクセス解析をここでまとめる
 import '../styles/site.css';
 import '../styles/design.css';
-import { SITE_URL, SITE_NAME, DEFAULT_DESC, GA_ID, CATEGORIES } from '../site';
+import { SITE_URL, SITE_NAME, DEFAULT_DESC, GA_ID } from '../site';
+import { activeCategories as CATEGORIES } from '../data';
 
 interface Props {
   title: string;

@@ -5,7 +5,7 @@ import SiteIntro from '../components/SiteIntro.astro';
 import Card from '../components/Card.astro';
 import CategoryIcon from '../components/CategoryIcon.astro';
 import PickupList from '../components/PickupList.astro';
-import { posts } from '../data';
+import { posts, activeCategories } from '../data';
 import { SITE_NAME, HERO_IMAGE, HERO_ALT, HERO_POSITION, CATEGORY_MENU, KEYWORDS } from '../site';
 
 const newPosts = posts.slice(0, 3);
@@ -25,7 +25,7 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     <section class="cat-menu" aria-labelledby="menu-title">
       <h2 class="top-heading" id="menu-title">カテゴリーから探す</h2>
       <ul class="cat-list">
-        {CATEGORY_MENU.map(c => (
+        {CATEGORY_MENU.filter(c => !c.href.startsWith('/?cat=') || activeCategories.includes(c.name)).map(c => (
           <li>
             <a class="cat-link" href={c.href} data-cat={c.href.startsWith('/?cat=') ? c.name : undefined}>
               <CategoryIcon name={c.icon} />

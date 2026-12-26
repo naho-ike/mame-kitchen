@@ -1,8 +1,8 @@
 ---
 // サイト名・ナビ・広告の表示。
 // トップページでは分類を「その場で絞り込み」、ほかのページでは「トップへのリンク」にする
-import { SITE_NAME, AD_NOTICE, CATEGORIES, KEYWORDS } from '../site';
-import { tools } from '../data';
+import { SITE_NAME, AD_NOTICE, KEYWORDS } from '../site';
+import { tools, activeCategories as CATEGORIES } from '../data';
 
 interface Props {
   active?: string;
