@@ -11,6 +11,8 @@ export const GA_ID = 'G-8MM6439TZJ';
 // ---- トップページ ----
 // いちばん上の大きな写真。リポジトリの images/ にある写真を指定する（あとで差し替えられる）
 export const HERO_IMAGE = '/images/posts/3d4c5d1ae84280c5bcc4f52be1d24637.jpg';
+// 大きな写真のどこを見せるか（横 縦）。縦を大きくするほど写真の下のほうが見える
+export const HERO_POSITION = '50% 75%';
 export const HERO_ALT = '台所に並んだ、大きさの違う2つのせいろ';
 
 // 分類のボタン

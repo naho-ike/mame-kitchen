@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import CategoryIcon from '../components/CategoryIcon.astro';
 import PickupList from '../components/PickupList.astro';
 import { posts } from '../data';
-import { SITE_NAME, HERO_IMAGE, HERO_ALT, CATEGORY_MENU, KEYWORDS } from '../site';
+import { SITE_NAME, HERO_IMAGE, HERO_ALT, HERO_POSITION, CATEGORY_MENU, KEYWORDS } from '../site';
 
 const newPosts = posts.slice(0, 3);
 // おすすめは Notion の「ピックアップ」。無ければ新しい順
@@ -17,7 +17,7 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
 <Base title={SITE_NAME} path="/" image={HERO_IMAGE}>
   <SiteHeader filter />
 
-  <div class="hero"><img src={HERO_IMAGE} alt={HERO_ALT} fetchpriority="high"></div>
+  <div class="hero"><img src={HERO_IMAGE} alt={HERO_ALT} fetchpriority="high" style={`object-position: ${HERO_POSITION}`}></div>
 
   <div id="featured-sections">
     <section class="intro"><SiteIntro /></section>
