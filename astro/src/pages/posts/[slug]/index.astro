@@ -5,7 +5,7 @@ import SiteIntro from '../../../components/SiteIntro.astro';
 import Card from '../../../components/Card.astro';
 import { posts, tools, postPath } from '../../../data';
 import type { Post } from '../../../data/types';
-import { SITE_NAME, SITE_URL } from '../../../site';
+import { SITE_NAME, SITE_URL, AUTHOR } from '../../../site';
 
 export function getStaticPaths() {
   return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
@@ -123,10 +123,12 @@ const shareLine = `https://social-plugins.line.me/lineit/share?url=${encodeURICo
 
   <section class="author" aria-labelledby="author-title">
     <div class="author-head" id="author-title">この記事を書いた人</div>
-    <div class="author-icon" aria-hidden="true">m</div>
+    {AUTHOR.image
+      ? <img class="author-icon author-photo" src={AUTHOR.image} alt="" width="64" height="64" loading="lazy">
+      : <div class="author-icon" aria-hidden="true">m</div>}
     <div>
-      <div class="author-name">mame</div>
-      <div class="author-text"><SiteIntro /></div>
+      <div class="author-name">{AUTHOR.name}</div>
+      <div class="author-text">{AUTHOR.text.map(line => <p>{line}</p>)}</div>
     </div>
     <a class="author-link" href="/">記事の一覧を見る →</a>
   </section>

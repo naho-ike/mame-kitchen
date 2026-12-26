@@ -378,3 +378,11 @@ html { scroll-behavior: smooth; }
 }
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-drawer { animation: none; } }
+
+/* トップの紹介文：行の長さをそろえ、「す。」だけが次の行に残らないようにする */
+.intro .site-desc { text-wrap: balance; word-break: auto-phrase; }
+
+/* 書いた人：プロフィール写真と、記事用の紹介文 */
+.author-photo { object-fit: cover; padding: 0; background: var(--main-pale); }
+.author-text p + p { margin-top: 0.4em; }
+@media (min-width: 769px) { .intro { max-width: 46em; } }
