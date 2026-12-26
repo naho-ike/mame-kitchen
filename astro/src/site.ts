@@ -28,7 +28,7 @@ export const KEYWORDS = ['せいろ', '献立', '朝ごはん', '副菜', '低�
 // image：プロフィールの写真（images/ に置いた写真のパス）。空のときは「m」の丸を出す
 export const AUTHOR = {
   name: 'mame',
-  image: '',
+  image: '/images/profile/mame.jpg',
   text: [
     '管理栄養士。夫と小さな息子の3人で暮らしています。',
     'せいろを迎えてから、蒸すだけのごはんに助けられる毎日。',
