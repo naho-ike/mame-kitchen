@@ -386,3 +386,14 @@ html { scroll-behavior: smooth; }
 .author-photo { object-fit: cover; padding: 0; background: var(--main-pale); }
 .author-text p + p { margin-top: 0.4em; }
 @media (min-width: 769px) { .intro { max-width: 46em; } }
+
+/* ===== サイト名：字間を広くとった明朝（Shippori Mincho B1） ===== */
+.site-title, .site-footer .f-title {
+  font-family: 'Shippori Mincho B1', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-weight: 500; letter-spacing: 0.18em; color: #333;
+}
+.site-title { font-size: 24px; }
+@media (max-width: 768px) {
+  /* 小さいスマホでも1行に収まるよう、画面の幅に合わせて少し縮める */
+  .site-title { font-size: min(18px, 4.6vw); letter-spacing: 0.08em; padding: 0 46px; white-space: nowrap; }
+}

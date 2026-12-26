@@ -44,6 +44,8 @@ const isPreview = process.env.SITE_PREVIEW === '1';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  {/* サイト名だけの字体（Shippori Mincho B1）。サイト名の文字だけを読み込むので軽い */}
+  <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&display=swap&text=${encodeURIComponent([...new Set(SITE_NAME)].join(''))}`}>
   {isPreview && <meta name="robots" content="noindex, nofollow">}
   {!isPreview && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
   {!isPreview && (
