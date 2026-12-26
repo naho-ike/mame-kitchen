@@ -36,13 +36,15 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
+          # 公開しているのは astro/ で組み立てたページ（Cloudflare の出力先は astro/dist）。
+          # 直下の index.html などは前のデザインのページで、すぐ戻せるよう作り続けている。
           # 道具の登録が0件のときは tools.html と images が作られないので、あるときだけ追加する
           stage() {
             git add index.html
             if [ -f tools.html ]; then git add tools.html; fi
             if [ -f 404.html ]; then git add 404.html; fi
             if [ -f _redirects ]; then git add _redirects; fi
-            # Astro版の試作が読むデータ
+            # 本番のサイト（Astro）が読むデータ。これが変わると Cloudflare が組み立て直す
             if [ -d astro/src/data ]; then git add astro/src/data; fi
             if [ -d images ]; then git add images; fi
             # 記事ごとのページ。公開をやめた記事のページが消えたことも記録する

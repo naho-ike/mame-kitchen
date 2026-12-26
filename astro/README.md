@@ -1,6 +1,7 @@
-# mameの穏やかなキッチン（Astro版・試作）
+# mameの穏やかなキッチン（Astro版）
 
-いまのサイト（リポジトリ直下の `build.js`）と同じページを、Astro で組み立てる試作です。
+mamegurashi.com で公開しているページは、ここ（Astro）で組み立てています。
+Notion の読み込みはリポジトリ直下の `build.js` が行います。
 
 ## 仕組み
 
@@ -27,7 +28,9 @@ Notionの鍵は GitHub にだけ置き、Cloudflare には渡しません。Clou
 | `src/pages/tools.astro` | 愛用品（`/tools`） |
 | `src/pages/404.astro` | 見つからないとき |
 | `src/pages/sitemap.xml.ts` | 検索エンジン向けのページ一覧 |
-| `src/styles/site.css` | 見た目（いまのサイトと同じ） |
+| `src/styles/site.css` | 前のデザインから引き継いだ見た目 |
+| `src/styles/design.css` | 新しいデザイン（グレージュ）。site.css の上から重ねる |
+| `src/site.ts` | サイト名、分類、トップの写真、キーワード、書いた人の紹介 |
 | `scripts/prepare.mjs` | 写真の用意と、URL転送（`_redirects`）の書き出し |
 
 ## 手元で動かす
@@ -41,8 +44,19 @@ npm run dev        # 書きながら確かめる
 
 ## Cloudflare Pages の設定
 
+本番（mamegurashi.com、プロジェクト `mame-kitchen`、本番ブランチ `main`）
+
 | 項目 | 値 |
 |---|---|
 | ビルドコマンド | `cd astro && npm ci && npm run build` |
 | ビルド出力ディレクトリ | `astro/dist` |
 | 環境変数 | `NODE_VERSION` = `22` |
+
+試作（プロジェクト `mame-kitchen-preview`）は、上に加えて `SITE_PREVIEW` = `1`。
+検索エンジンに載せず（noindex）、アクセス解析も読み込まない。
+
+## 前のデザインに戻すとき
+
+`build.js` はリポジトリ直下にも前のデザインのページ（`index.html` など）を作り続けている。
+Cloudflare の `mame-kitchen` の設定で、ビルドコマンドを空に、出力ディレクトリを `/`
+（空欄）に戻して再デプロイすれば、前のデザインに戻る。
