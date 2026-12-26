@@ -1167,7 +1167,8 @@ async function main() {
 
   // ---- 記事ごとのページ ----
   // SNSから直接その記事に飛べるように、1記事1ページで書き出す
-  const CATS = ['1週間献立', 'せいろごはん', '暮らし'];
+  // 記事が1つもない分類は、ナビに出さない（記事を書けば自動で出てくる）
+  const CATS = ['1週間献立', 'せいろごはん', '暮らし'].filter(c => posts.some(p => p.cat === c));
   const linkNav = active => {
     const item = (label, href) =>
       `<a${label === active ? ' class="active"' : ''} href="${href}">${label}</a>`;
@@ -1238,9 +1239,7 @@ ${SITE_DESC}
     <div class="nav-row">
       <nav class="nav">
         <a class="active" onclick="filterCat('all',this)">すべて</a>
-        <a onclick="filterCat('1週間献立',this)">1週間献立</a>
-        <a onclick="filterCat('せいろごはん',this)">せいろごはん</a>
-        <a onclick="filterCat('暮らし',this)">暮らし</a>${tools.length ? `\n        <a href="/tools">愛用品</a>` : ''}
+        ${CATS.map(c => `<a onclick="filterCat('${c}',this)">${c}</a>`).join('\n        ')}${tools.length ? `\n        <a href="/tools">愛用品</a>` : ''}
       </nav>
       <div class="search-wrap">
         <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1a1a1a" stroke-width="1.5">
@@ -1378,9 +1377,7 @@ ${SITE_DESC}
     <div class="nav-row">
       <nav class="nav">
         <a href="/">すべて</a>
-        ${catLink('1週間献立')}
-        ${catLink('せいろごはん')}
-        ${catLink('暮らし')}
+        ${CATS.map(catLink).join('\n        ')}
         <a class="active" href="/tools">愛用品</a>
       </nav>
     </div>
