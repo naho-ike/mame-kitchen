@@ -101,7 +101,9 @@ const searchText = Object.fromEntries(posts.map(p => [p.id, p.searchText]));
     }
 
     // 分類はページを読み直さずに切り替える。リンクにもしてあるので、新しいタブでも開ける
-    document.querySelectorAll('a[data-cat]').forEach(function (a) {
+    // 分類の切り替えは、ナビ・カテゴリー・スマホのメニューのリンクだけ。
+    // 記事のカードにも data-cat があるが、カードは記事のページへ移る
+    document.querySelectorAll('.nav a[data-cat], a.cat-link[data-cat], .drawer-list a[data-cat]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         // 分類を選んだら、入力中のキーワードは消して、その分類の記事をすべて出す
